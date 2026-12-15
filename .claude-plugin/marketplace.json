@@ -1,0 +1,19 @@
+{
+  "name": "matteovalerio-skills",
+  "owner": {
+    "name": "matteovalerio",
+    "url": "https://github.com/matteovalerio"
+  },
+  "description": "Provider-agnostic agent skills for Claude Code, Codex and Gemini CLI",
+  "plugins": [
+    {
+      "name": "repo-mapper",
+      "source": "./",
+      "description": "Map a backend, frontend or fullstack repo into a verified, agent-oriented knowledge base: every statement cited to file:line and checked by an adversarial verifier.",
+      "category": "documentation",
+      "tags": ["documentation", "knowledge-base", "onboarding", "agents"],
+      "strict": false,
+      "skills": ["./repo-mapper"]
+    }
+  ]
+}

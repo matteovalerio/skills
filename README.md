@@ -12,6 +12,22 @@ Each skill is a folder with a `SKILL.md` that follows the open
 
 ## Install
 
+### Claude Code, from the plugin marketplace
+
+```
+/plugin install repo-mapper --marketplace matteovalerio/skills
+```
+
+On Claude Code versions before 2.1.275, add the marketplace first:
+
+```
+/plugin marketplace add matteovalerio/skills
+/plugin install repo-mapper@matteovalerio-skills
+```
+
+Updates: `/plugin marketplace update matteovalerio-skills`, or turn on auto-update for this
+marketplace in `/plugin` → Marketplaces.
+
 ### Any agent, with the `skills` CLI
 
 ```sh
