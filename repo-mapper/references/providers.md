@@ -42,7 +42,7 @@ as local, or a file listed in `.git/info/exclude` (per clone, never committed, u
 |---|---|---|
 | Claude Code | `CLAUDE.local.md` in the repo root (add it to `.git/info/exclude` if it is not ignored already); if the installed version does not load it, a `CLAUDE.md` in the repo root added to `.git/info/exclude` (only if the repo has none) | `@<kb-path>/AGENTS.md`; Claude Code asks once to approve imports from outside the repo |
 | Codex | `AGENTS.override.md` in the repo root, added to `.git/info/exclude` | See the warning below |
-| Gemini CLI | `GEMINI.md` in the repo root, added to `.git/info/exclude`, if the repo has no `GEMINI.md`; otherwise a user-level `~/.gemini/GEMINI.md` entry scoped to this repo | `@<kb-path>/AGENTS.md`, plus the textual instruction below in case the import is not resolved |
+| Gemini CLI | `GEMINI.md` in the repo root, added to `.git/info/exclude`, if the repo has no `GEMINI.md`; otherwise no pointer: the user starts each session with the textual fallback below | `@<kb-path>/AGENTS.md`, plus the textual instruction below in case the import is not resolved |
 
 **Codex warning.** In each directory Codex loads only one file, and `AGENTS.override.md` wins
 over `AGENTS.md`. A pointer in the repo root therefore **hides the team's `AGENTS.md`**.
