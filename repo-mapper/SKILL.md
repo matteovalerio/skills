@@ -67,18 +67,15 @@ are useful in update mode.
 
 Ask, in one round:
 0. **Which tool** they use (Claude Code, Codex, Gemini CLI) and, from
-   `references/providers.md`, propose the **execution mode** (A, B or C). If custom agent
-   files are needed for read-only agents or per-agent models, ask before creating them, and
-   only at user level.
+   `references/providers.md`, propose the **execution mode** (A, B or C). Prefer setting the
+   model when spawning, where the tool allows it. If the tool needs custom agent files for
+   read-only agents or per-agent models, give the user their path and content to create
+   themselves; otherwise fall back to mode B.
 1. **Where** to create the KB. Suggest a folder outside the repo (e.g. `~/progetti/docs/<repo>/`),
    loaded into the repo through a **pointer** that is not committed to the team repo (per tool:
    see `references/providers.md`; for Codex, the pointer must not hide the team's `AGENTS.md`).
-   Outside the KB folder the skill writes **only**: that one pointer file, the one line that
-   keeps it out of git (`.git/info/exclude`), and the user-level custom agent files from
-   item 0 if the user asked for them. Nothing else: no other repo file, no global agent
-   config, no second pointer. Show the user the exact path and content of each write before
-   making it and wait for their go-ahead. Each write is reversible by deleting the file or
-   the line; tell the user which ones they are.
+   The user creates the pointer: give them its path, its content and the command that keeps
+   it out of git, and how to remove both.
 2. **Which environments** they can query (DB dev/staging/prod, AWS account, log groups) and
    which are sensitive (e.g. "staging is the client's live environment"). For a frontend:
    the deployed URLs per environment, which backend each one points to, and which test
@@ -88,6 +85,12 @@ Ask, in one round:
    exists for it, so the two can link to each other instead of duplicating.
 5. **Local runs**: whether the agent may install dependencies and run build, tests and the
    dev server locally to check claims (never against shared environments).
+
+**The skill writes only inside the KB folder.** It never creates, edits or deletes a file
+anywhere else: not in the repo (pointer files, `.git/info/exclude`, `.gitignore`), not in
+user-level or global agent configuration. Where a change outside the KB is needed, it gives
+the user the exact path and content and lets them make it. The only side effects outside
+the KB are the build outputs of local runs the user allowed in item 5.
 
 If a KB already exists at that path, switch to **update mode** (see the end of this file).
 
@@ -429,8 +432,8 @@ Naming:
 
 When the KB already exists:
 1. Read `AGENTS.md` for the recorded commit (a KB built by an older version of this skill
-   has `CLAUDE.md` instead: rename it to `AGENTS.md`, update the pointer in the repo, and
-   tell the user); run `git log --oneline <sha>..HEAD` and `git diff --stat <sha>..HEAD`.
+   has `CLAUDE.md` instead: rename it to `AGENTS.md` in the KB folder, and give the user the
+   new pointer to create in place of the old one); run `git log --oneline <sha>..HEAD` and `git diff --stat <sha>..HEAD`.
 2. Map the changed files to KB areas; re-run Phases 2–3 only on those areas. If a manifest,
    lockfile, Dockerfile, version file or runtime setting changed, re-run the stack inventory
    and update `architecture/stack.md` (upgrades also go in `overview/timeline.md`).
