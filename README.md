@@ -49,8 +49,9 @@ Refresh the knowledge base in ~/docs/my-api after the last commits.
 ```
 
 `repo-mapper` starts by asking a few setup questions: which agent you use, where to put the
-knowledge base, which environments are safe to query. It never writes to the mapped repo,
-except for a small pointer file that is kept out of git. It never runs anything against
+knowledge base, which environments are safe to query. It writes only inside the knowledge
+base folder: the small pointer that loads it into the repo is shown to you, and you create
+it. It never runs anything against
 shared environments: it prepares read-only queries for you to run.
 
 ## Provider support
