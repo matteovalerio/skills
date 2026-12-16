@@ -21,6 +21,10 @@ The three rules, in order of priority:
 2. **Comments only when necessary**: every comment is something someone has to maintain (B)
 3. **Small functions you can unit test** (C)
 
+And one rule about you, not the code: **explain in chat, not in comments** (D). The
+reasoning behind a change goes to the person reading your reply, in a few clear sentences;
+the code keeps only what a future reader needs.
+
 When two rules pull in different directions, the higher one wins: never split a function
 into pieces that are harder to read than the original just to make them smaller.
 
@@ -76,7 +80,7 @@ fails because of a fix, undo that fix and report it instead. If there are no tes
 you restructured, say so: that is exactly the code where a behavior change could slip by.
 
 End with a short summary: what changed, what was left as is and why, anything noticed out
-of scope (including suspected bugs).
+of scope (including suspected bugs). Write it, and the findings table, as section D says.
 
 # A. Readable by a human
 
@@ -147,6 +151,9 @@ lose if it were gone?** If the answer is "nobody" and "nothing", delete it.
 
 Keep kept comments short and next to the code they explain.
 
+- **B8. Explanations meant for the reviewer** (`// I chose a Map here because…`,
+  `# Note: this approach is better since…`) → move to the chat reply (D) and delete.
+
 # C. Small functions you can unit test
 
 A function you can test with a few plain inputs and an expected output is a function you can
@@ -172,6 +179,34 @@ trust and change.
 
 When restructuring for C, do not write new tests unless the user asks; list in the summary
 which new pure functions are now easy to test, and suggest the cases.
+
+# D. Explain in chat, not in comments
+
+Why you wrote or changed something is useful **now**, to the person reviewing the change. In
+the code it becomes noise the day after. So:
+
+- **D1. The explanation goes in your reply**, or in the commit message / PR description
+  when there is one, not in the code. The only explanations that stay in the code are the
+  "why" comments section B keeps.
+- **D2. Get to the point.** Lead with what changed or what is wrong, then the reason. No
+  preamble ("Great question", "Let me explain", "I have carefully reviewed"), no recap of
+  what the user asked, no closing filler ("Let me know if…", "I hope this helps").
+- **D3. Short.** One idea per sentence, one or two sentences per change. If something needs
+  more, it is probably a decision for the user: say so and ask.
+- **D4. Clear and human.** Write as a colleague would say it at their desk: plain words,
+  concrete (`file:line`, the function name, the input that breaks), no jargon the user did
+  not use, no marketing adjectives ("robust", "elegant", "comprehensive", "seamless").
+- **D5. Group, do not repeat.** Ten removed narrating comments are one line
+  ("removed 10 comments that restated the code"), not ten.
+
+Example of a summary:
+
+> Cleaned up `invoices.ts`.
+> - `sendReminders` did fetch, filter and email in one go: the overdue check is now
+>   `needsReminder(invoice, now)`, a pure function. Worth testing at 7, 8 and 30 days.
+> - Removed 12 comments that restated the code and one empty `catch` that hid fetch errors:
+>   they now reach the caller.
+> - Not touched: `legacyExport` has the same problems but is outside this change.
 
 # Out of scope
 
