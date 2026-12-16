@@ -14,6 +14,15 @@
       "tags": ["documentation", "knowledge-base", "onboarding", "agents"],
       "strict": false,
       "skills": ["./repo-mapper"]
+    },
+    {
+      "name": "desloppify",
+      "source": "./",
+      "description": "Make agent-written code read like a careful human wrote it: clear names and flow, comments only where they earn their maintenance cost, small unit-testable functions. Never changes behavior.",
+      "category": "code-quality",
+      "tags": ["code-quality", "readability", "refactoring", "comments", "testing"],
+      "strict": false,
+      "skills": ["./desloppify"]
     }
   ]
 }
