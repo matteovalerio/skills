@@ -185,8 +185,8 @@ which new pure functions are now easy to test, and suggest the cases.
 Why you wrote or changed something is useful **now**, to the person reviewing the change. In
 the code it becomes noise the day after. So:
 
-- **D1. The explanation goes in your reply**, or in the commit message / PR description
-  when there is one, not in the code. The only explanations that stay in the code are the
+- **D1. The explanation goes in your reply**, or in the PR description when there is
+  one, not in the code. The only explanations that stay in the code are the
   "why" comments section B keeps.
 - **D2. Get to the point.** Lead with what changed or what is wrong, then the reason. No
   preamble ("Great question", "Let me explain", "I have carefully reviewed"), no recap of
@@ -198,6 +198,10 @@ the code it becomes noise the day after. So:
   not use, no marketing adjectives ("robust", "elegant", "comprehensive", "seamless").
 - **D5. Group, do not repeat.** Ten removed narrating comments are one line
   ("removed 10 comments that restated the code"), not ten.
+- **D6. Commit messages: one line, about 100 characters**, saying what changed and, if it
+  fits, why (`Extract overdue check from sendReminders so it can be unit tested`). No body
+  unless the repo's convention asks for one; the details go in the PR or the chat. When
+  you suggest a commit message after a cleanup, follow this.
 
 Example of a summary:
 
