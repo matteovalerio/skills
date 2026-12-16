@@ -9,6 +9,7 @@ Each skill is a folder with a `SKILL.md` that follows the open
 | Skill | What it does |
 |---|---|
 | [`repo-mapper`](repo-mapper/SKILL.md) | Maps a backend, frontend or fullstack repo into a verified knowledge base for agents: an `AGENTS.md` router plus `overview/`, `architecture/`, `flows/`, `data/`, `gotchas/` and `operations/`. Every statement has a `file:line` citation and is checked by an adversarial verifier before it is written. Works with or without subagents. |
+| [`desloppify`](desloppify/SKILL.md) | Cleans up agent-written code so it reads like a careful human wrote it: clear names and flat flow, comments only where they earn their maintenance cost, small single-purpose functions with logic separated from I/O so they can be unit tested. Reviews the current diff by default, reports findings, then fixes them without changing behavior. |
 
 ## Install
 
@@ -16,6 +17,7 @@ Each skill is a folder with a `SKILL.md` that follows the open
 
 ```
 /plugin install repo-mapper --marketplace matteovalerio/skills
+/plugin install desloppify --marketplace matteovalerio/skills
 ```
 
 On Claude Code versions before 2.1.275, add the marketplace first:
@@ -62,6 +64,8 @@ Ask in plain language: the agent picks the skill from its description.
 ```
 Map this repo into a knowledge base for agents.
 Refresh the knowledge base in ~/docs/my-api after the last commits.
+Desloppify the changes on this branch.
+Review the code you just wrote for readability, but don't change anything yet.
 ```
 
 `repo-mapper` starts by asking a few setup questions: which agent you use, where to put the
